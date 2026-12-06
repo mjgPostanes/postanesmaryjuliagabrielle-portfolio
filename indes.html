@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postanes | Website Portfolio</title>
+  <meta name="description" content="Mary Julia Postanes: Entertainment and Multimedia Computing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+/* Colors */
+:root {
+  --bg: #2e0f73;
+  --surface: #33224f;
+  --ink: #f1eaff;
+  --muted: #b9a8d9;
+  --accent: #ffffff;
+  --accent-ink: #23163a;
+  --line: #0f0820;
+  --glow: rgba(255, 181, 71, .35);
+  --crater: rgba(35, 22, 58, .25);
+}
+[data-theme="day"] {
+  --bg: #d6ecff;
+  --surface: #ffffff;
+  --ink: #2a1b4a;
+  --muted: #5b4a7d;
+  --accent: #ff6b8b;
+  --accent-ink: #2a1b4a;
+  --line: #2a1b4a;
+  --glow: rgba(255, 107, 139, .35);
+  --crater: transparent;
+}
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  transition: background .4s, color .4s;
+}
+h1, h2, h3 { font-family: "Bagel Fat One", "Arial Black", sans-serif; font-weight: 400; line-height: 1.1; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+h3 { font-size: 1.35rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+section, .nav, footer { max-width: 1000px; margin: 0 auto; padding: 4rem 1.5rem; }
+section p { max-width: 62ch; }
+
+/* ---------- NAV ---------- */
+.nav { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; padding-bottom: 1rem; }
+.brand { font-family: "Bagel Fat One", sans-serif; font-size: 1.6rem; text-decoration: none; color: var(--ink); }
+.nav nav a { color: var(--ink); text-decoration: none; margin-left: 1.2rem; font-weight: 700; }
+.nav nav a:hover { color: var(--accent); }
+
+/* ---------- HERO ---------- */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; min-height: 70vh; }
+.lead { font-size: 1.4rem; max-width: 22ch; color: var(--muted); }
+.btn {
+  display: inline-block; padding: .7rem 1.5rem; margin: .4rem .6rem .4rem 0;
+  background: var(--accent); color: var(--accent-ink);
+  border: 3px solid var(--line); border-radius: 999px;
+  font-weight: 700; text-decoration: none;
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--line); }
+.btn.ghost { background: transparent; color: var(--ink); }
+
+/* Sun and Moon for themes */
+.orb {
+  position: relative; width: clamp(180px, 28vw, 300px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--accent); border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 var(--line), 0 0 80px 20px var(--glow);
+  cursor: pointer; padding: 0;
+  transition: background .4s, box-shadow .4s;
+}
+.crater { position: absolute; border-radius: 50%; background: var(--crater); transition: background .4s; }
+.c1 { width: 24%; height: 24%; top: 18%; left: 55%; }
+.c2 { width: 16%; height: 16%; top: 55%; left: 22%; }
+.c3 { width: 12%; height: 12%; top: 68%; left: 62%; }
+
+/* ---------- SKILLS ---------- */
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: .2rem 1rem; font-weight: 700; }
+
+/* ---------- PROJECTS ---------- */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2rem; }
+.project { background: var(--surface); border: 3px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 6px 6px 0 var(--line); }
+.project img { display: block; width: 100%; height: auto; border-bottom: 3px solid var(--line); }
+.project-body { padding: 1.2rem 1.4rem 1.5rem; }
+.project-body p { margin: 0 0 .8rem; color: var(--muted); }
+.project-body a { font-weight: 700; }
+
+footer { text-align: center; color: var(--muted); padding-top: 2rem; padding-bottom: 3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">Postanes Page</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Hi, I'm Mary Julia Gabrielle E. Postanes.</h1>
+        <p class="lead">I design games and draw stylized worlds and characters.</p>
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <button class="orb" id="themeToggle" aria-label="Switch to day mode" title="Switch day / night">
+        <span class="crater c1"></span><span class="crater c2"></span><span class="crater c3"></span>
+      </button>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>I design games, draw stylized characters and environments, and pitch game ideas. I'm also learning to build websites with HTML and CSS.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill-groups">
+        <div>
+          <h3>Data and Code</h3>
+          <ul class="chips"><li>C++</li><li>Java</li><li>HTML &amp; CSS</li><li>Three.js</li><li>Unity</li></ul>
+        </div>
+        <div>
+          <h3>Art</h3>
+          <ul class="chips"><li>Clip Studio Paint</li><li>ibis Paint X</li><li>Character Art</li><li>Environment Art</li></ul>
+        </div>
+        <div>
+          <h3>Design</h3>
+          <ul class="chips"><li>Game Design</li><li>Pitching Game Ideas</li><li>Character Design</li><li>Environment Design</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <img src="images/ro-sham-bo.jpg" alt="Title screen of Ro-Sham-Bo with rock, paper and scissors cards and a robot character" width="600" height="400">
+          <div class="project-body">
+            <h3>Ro-Sham-Bo!</h3>
+            <p>A card builder game based on rock-paper-scissors, with a unique feature in which you can gain affection
+              from the robot character named RoBoar!
+            </p>
+          </div>
+        </article>
+        <article class="project">
+          <img src="images/fawn.jpg" alt="Title screen of Fawn showing a caged fawn in an autumn forest" width="600" height="400">
+          <div class="project-body">
+            <h3>Fawn</h3>
+            <p>A pixel-art pyschological horror game which is shown to be innocent at first before moving on to
+              a more darker feeling. The main character "Fawn" must escape from her kidnapper who poses as her "Father".
+            </p>
+          </div>
+        </article>
+        <article class="project">
+          <img src="images/winter-illustration.jpg" alt="Illustration of two characters sharing warmth under snowfall with a glowing Christmas tree behind them" width="600" height="400" style="object-position: 50% 55%;">
+          <div class="project-body">
+            <h3>Winter illustration</h3>
+            <p>A digital painting of two characters with a christmas theme for the holidays, an art request from a client. This showcases
+              my skills in digital painting and character design, as well as my ability to work with clients to create
+              custom illustrations.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Want to work together? Here's my Email and GitHub.</p>
+      <p><a class="btn" href="mailto:mjgPostanes@mcm.edu.ph">Email me</a>
+         <a class="btn ghost" href="https://github.com/mjgPostanes">My GitHub</a></p>
+    </section>
+  </main>
+
+  <footer>Made by Postanes, 2026</footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    try { const saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+    function sync() {
+      const day = root.dataset.theme === 'day';
+      toggle.setAttribute('aria-label', day ? 'Switch to night mode' : 'Switch to day mode');
+    }
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'day' ? 'night' : 'day';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sync();
+  </script>
+</body>
+</html>
